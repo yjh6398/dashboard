@@ -571,3 +571,64 @@
 .layout-input::-webkit-outer-spin-button {
     opacity: 0.5;
 }
+
+/* Grid Layout Resize Handles */
+.react-grid-item.react-grid-placeholder {
+    background: rgba(59, 130, 246, 0.15) !important;
+    border: 2px dashed #3b82f6 !important;
+    border-radius: 8px !important;
+    transition: all 200ms ease !important;
+}
+
+.react-grid-item > .react-resizable-handle {
+    position: absolute !important;
+    width: 20px !important;
+    height: 20px !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    background: linear-gradient(135deg, transparent 50%, rgba(0, 216, 255, 0.6) 50%) !important;
+    cursor: nwse-resize !important;
+    z-index: 10 !important;
+    opacity: 0 !important;
+    transition: opacity 0.2s ease !important;
+    border-radius: 0 0 8px 0 !important;
+}
+
+.react-grid-item:hover > .react-resizable-handle {
+    opacity: 1 !important;
+}
+
+.react-grid-item > .react-resizable-handle::after {
+    content: '' !important;
+    position: absolute !important;
+    right: 3px !important;
+    bottom: 3px !important;
+    width: 4px !important;
+    height: 4px !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.react-grid-item.resizing > .react-resizable-handle {
+    opacity: 1 !important;
+    background: rgba(0, 216, 255, 0.8) !important;
+}
+
+/* Improve resize interaction */
+.react-grid-item {
+    transition: all 200ms ease !important;
+}
+
+.react-grid-item.cssTransforms {
+    transition-property: transform, width, height !important;
+}
+
+.react-grid-item.resizing {
+    transition: none !important;
+    z-index: 1000 !important;
+}
+
+.react-grid-item.resizing > .react-resizable-handle {
+    background: rgba(0, 216, 255, 0.9) !important;
+}
