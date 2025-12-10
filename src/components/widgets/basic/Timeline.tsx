@@ -71,3 +71,20 @@ const Timeline: React.FC<TimelineProps> = ({
 };
 
 export default Timeline;
+
+export const defaultTimelineProps = {
+    title: 'Project Timeline',
+    items: [
+        { time: '2024-01-01', title: 'Project Start', description: 'Initial planning phase' },
+        { time: '2024-02-15', title: 'Development Phase', description: 'Core development begins' },
+        { time: '2024-04-01', title: 'Testing Phase', description: 'Quality assurance testing' },
+        { time: '2024-05-15', title: 'Launch', description: 'Product launch' }
+    ],
+    mode: 'left',
+    showTime: true,
+    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+    borderColor: 'rgba(0, 216, 255, 0.3)',
+    borderWidth: 1,
+    borderRadius: 8,
+    padding: 16
+};

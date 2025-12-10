@@ -96,3 +96,24 @@ const WordCloud: React.FC<WordCloudProps> = ({
 };
 
 export default WordCloud;
+
+export const defaultWordCloudProps = {
+    title: 'Keyword Cloud',
+    data: [
+        { name: 'Dashboard', value: 100 },
+        { name: 'Analytics', value: 85 },
+        { name: 'Reports', value: 75 },
+        { name: 'Data', value: 70 },
+        { name: 'Charts', value: 65 },
+        { name: 'Metrics', value: 60 },
+        { name: 'KPI', value: 55 },
+        { name: 'Performance', value: 50 },
+        { name: 'Revenue', value: 45 },
+        { name: 'Growth', value: 40 }
+    ],
+    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+    borderColor: 'rgba(0, 216, 255, 0.3)',
+    borderWidth: 1,
+    borderRadius: 8,
+    padding: 16
+};

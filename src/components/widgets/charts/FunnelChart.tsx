@@ -115,3 +115,20 @@ const FunnelChart: React.FC<FunnelChartProps> = ({
 };
 
 export default FunnelChart;
+
+export const defaultFunnelChartProps = {
+    title: 'Conversion Funnel',
+    data: [
+        { name: 'Visitors', value: 1000 },
+        { name: 'Sign-ups', value: 600 },
+        { name: 'Active Users', value: 350 },
+        { name: 'Premium Users', value: 150 },
+        { name: 'VIP Users', value: 50 }
+    ],
+    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+    borderColor: 'rgba(0, 216, 255, 0.3)',
+    borderWidth: 1,
+    borderRadius: 8,
+    padding: 16,
+    showLegend: true
+};

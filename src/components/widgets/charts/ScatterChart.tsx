@@ -132,3 +132,25 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
 };
 
 export default ScatterChart;
+
+export const defaultScatterChartProps = {
+    title: 'Correlation Analysis',
+    data: [
+        { value: [10, 20], name: 'Point A' },
+        { value: [15, 25], name: 'Point B' },
+        { value: [20, 30], name: 'Point C' },
+        { value: [25, 35], name: 'Point D' },
+        { value: [30, 40], name: 'Point E' },
+        { value: [35, 45], name: 'Point F' },
+        { value: [40, 50], name: 'Point G' },
+        { value: [45, 55], name: 'Point H' }
+    ],
+    xAxisName: 'X Value',
+    yAxisName: 'Y Value',
+    color: '#3b82f6',
+    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+    borderColor: 'rgba(0, 216, 255, 0.3)',
+    borderWidth: 1,
+    borderRadius: 8,
+    padding: 16
+};

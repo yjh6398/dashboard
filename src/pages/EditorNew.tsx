@@ -25,7 +25,16 @@ import {
     WordCloudWidget,
     Pie3DChartWidget,
     ProgressBarWidget,
-    TimelineWidget
+    TimelineWidget,
+    defaultHeatMapProps,
+    defaultRadarChartProps,
+    defaultDashboardProps,
+    defaultScatterChartProps,
+    defaultFunnelChartProps,
+    defaultWordCloudProps,
+    defaultPie3DChartProps,
+    defaultProgressBarProps,
+    defaultTimelineProps
 } from '../components/widgets';
 import PropertyPanel from '../components/Editor/PropertyPanel';
 import type { ComponentType } from '../types';
@@ -202,101 +211,31 @@ const EditorNew: React.FC = () => {
                 };
                 break;
             case 'HeatMap':
-                newComponent.props = {
-                    title: 'Activity Heat Map',
-                    data: [
-                        { x: 0, y: 0, value: 10 },
-                        { x: 1, y: 0, value: 20 },
-                        { x: 2, y: 0, value: 30 },
-                        { x: 3, y: 0, value: 40 },
-                        { x: 4, y: 0, value: 50 },
-                        { x: 5, y: 0, value: 60 },
-                        { x: 6, y: 0, value: 70 },
-                        { x: 0, y: 1, value: 15 },
-                        { x: 1, y: 1, value: 25 },
-                        { x: 2, y: 1, value: 35 },
-                        { x: 3, y: 1, value: 45 },
-                        { x: 4, y: 1, value: 55 },
-                        { x: 5, y: 1, value: 65 },
-                        { x: 6, y: 1, value: 75 },
-                        { x: 0, y: 2, value: 20 },
-                        { x: 1, y: 2, value: 30 },
-                        { x: 2, y: 2, value: 40 },
-                        { x: 3, y: 2, value: 50 },
-                        { x: 4, y: 2, value: 60 },
-                        { x: 5, y: 2, value: 70 },
-                        { x: 6, y: 2, value: 80 },
-                        { x: 0, y: 3, value: 25 },
-                        { x: 1, y: 3, value: 35 },
-                        { x: 2, y: 3, value: 45 },
-                        { x: 3, y: 3, value: 55 },
-                        { x: 4, y: 3, value: 65 },
-                        { x: 5, y: 3, value: 75 },
-                        { x: 6, y: 3, value: 85 }
-                    ],
-                    xAxisData: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-                    yAxisData: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
-                    borderColor: 'rgba(0, 216, 255, 0.3)',
-                    borderWidth: 1,
-                    borderRadius: 8,
-                    padding: 16
-                };
+                newComponent.props = defaultHeatMapProps;
                 break;
             case 'RadarChart':
-                newComponent.props = {
-                    title: 'Performance Radar',
-                    data: [
-                        { name: 'Team A', value: [80, 90, 75, 85, 70] },
-                        { name: 'Team B', value: [65, 75, 80, 70, 85] }
-                    ],
-                    indicators: [
-                        { name: 'Speed', max: 100 },
-                        { name: 'Quality', max: 100 },
-                        { name: 'Efficiency', max: 100 },
-                        { name: 'Innovation', max: 100 },
-                        { name: 'Collaboration', max: 100 }
-                    ],
-                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
-                    borderColor: 'rgba(0, 216, 255, 0.3)',
-                    borderWidth: 1,
-                    borderRadius: 8,
-                    padding: 16,
-                    showLegend: true
-                };
+                newComponent.props = defaultRadarChartProps;
+                break;
+            case 'Dashboard':
+                newComponent.props = defaultDashboardProps;
+                break;
+            case 'ScatterChart':
+                newComponent.props = defaultScatterChartProps;
+                break;
+            case 'FunnelChart':
+                newComponent.props = defaultFunnelChartProps;
+                break;
+            case 'WordCloud':
+                newComponent.props = defaultWordCloudProps;
+                break;
+            case 'Pie3DChart':
+                newComponent.props = defaultPie3DChartProps;
                 break;
             case 'ProgressBar':
-                newComponent.props = {
-                    title: 'Project Progress',
-                    value: 75,
-                    max: 100,
-                    status: 'active',
-                    showInfo: true,
-                    color: '#3b82f6',
-                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
-                    borderColor: 'rgba(0, 216, 255, 0.3)',
-                    borderWidth: 1,
-                    borderRadius: 8,
-                    padding: 16
-                };
+                newComponent.props = defaultProgressBarProps;
                 break;
             case 'Timeline':
-                newComponent.props = {
-                    title: 'Project Timeline',
-                    items: [
-                        { time: '2024-01-01', title: 'Project Start', description: 'Initial planning phase' },
-                        { time: '2024-02-15', title: 'Development Phase', description: 'Core development begins' },
-                        { time: '2024-04-01', title: 'Testing Phase', description: 'Quality assurance testing' },
-                        { time: '2024-05-15', title: 'Launch', description: 'Product launch' }
-                    ],
-                    mode: 'left',
-                    showTime: true,
-                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
-                    borderColor: 'rgba(0, 216, 255, 0.3)',
-                    borderWidth: 1,
-                    borderRadius: 8,
-                    padding: 16
-                };
+                newComponent.props = defaultTimelineProps;
                 break;
             case 'FilterPanel':
                 newComponent.props = {
@@ -455,47 +394,39 @@ const EditorNew: React.FC = () => {
                     mode={component.props.mode}
                     showTime={component.props.showTime}
                 />;
-            case 'FilterPanel':
-                return <FilterPanelWidget 
+            case 'Dashboard':
+                return <DashboardWidget 
                     {...commonProps} 
-                    filters={component.props.filters}
-                    onFilterChange={(filters) => updateComponent(currentProject.id, component.id, { props: { ...component.props, currentFilters: filters } })}
+                    value={component.props.value}
+                    max={component.props.max}
+                    min={component.props.min}
+                    unit={component.props.unit}
+                    color={component.props.color}
                 />;
-            case 'SearchBar':
-                return <SearchBarWidget 
+            case 'ScatterChart':
+                return <ScatterChartWidget 
                     {...commonProps} 
-                    placeholder={component.props.placeholder}
-                    onSearch={(value) => updateComponent(currentProject.id, component.id, { props: { ...component.props, searchValue: value } })}
-                    allowClear={component.props.allowClear}
-                    showClearButton={component.props.showClearButton}
+                    data={component.props.data}
+                    xAxisName={component.props.xAxisName}
+                    yAxisName={component.props.yAxisName}
+                    color={component.props.color}
                 />;
-            case 'Tabs':
-                return <TabsWidget 
+            case 'FunnelChart':
+                return <FunnelChartWidget 
                     {...commonProps} 
-                    items={component.props.items}
-                    defaultActiveKey={component.props.defaultActiveKey}
-                    type={component.props.type}
+                    data={component.props.data}
+                    showLegend={component.props.showLegend}
                 />;
-            case 'ResponsiveGrid':
-                return <ResponsiveGridWidget 
+            case 'WordCloud':
+                return <WordCloudWidget 
                     {...commonProps} 
-                    items={component.props.items}
-                    gutter={component.props.gutter}
+                    data={component.props.data}
                 />;
-            case 'DateRangePicker':
-                return <DateRangePickerWidget 
+            case 'Pie3DChart':
+                return <Pie3DChartWidget 
                     {...commonProps} 
-                    showClearButton={component.props.showClearButton}
-                    showQuickSelect={component.props.showQuickSelect}
-                    placeholder={component.props.placeholder}
-                    onDateChange={(dates) => updateComponent(currentProject.id, component.id, { props: { ...component.props, selectedDates: dates } })}
-                />;
-            case 'Accordion':
-                return <AccordionWidget 
-                    {...commonProps} 
-                    items={component.props.items}
-                    defaultActiveKey={component.props.defaultActiveKey}
-                    accordion={component.props.accordion}
+                    data={component.props.data}
+                    showLegend={component.props.showLegend}
                 />;
             case 'Card':
                 return <CardWidget {...commonProps} />;
@@ -654,6 +585,36 @@ const EditorNew: React.FC = () => {
                             onSelect={() => handleAddComponent('Timeline')}
                         >
                             <BarChart2 size={14} className="mr-2" /> Timeline
+                        </ContextMenu.Item>
+                        <ContextMenu.Item
+                            className="context-menu-item"
+                            onSelect={() => handleAddComponent('Dashboard')}
+                        >
+                            <BarChart2 size={14} className="mr-2" /> Dashboard
+                        </ContextMenu.Item>
+                        <ContextMenu.Item
+                            className="context-menu-item"
+                            onSelect={() => handleAddComponent('ScatterChart')}
+                        >
+                            <BarChart2 size={14} className="mr-2" /> Scatter Chart
+                        </ContextMenu.Item>
+                        <ContextMenu.Item
+                            className="context-menu-item"
+                            onSelect={() => handleAddComponent('FunnelChart')}
+                        >
+                            <BarChart2 size={14} className="mr-2" /> Funnel Chart
+                        </ContextMenu.Item>
+                        <ContextMenu.Item
+                            className="context-menu-item"
+                            onSelect={() => handleAddComponent('WordCloud')}
+                        >
+                            <BarChart2 size={14} className="mr-2" /> Word Cloud
+                        </ContextMenu.Item>
+                        <ContextMenu.Item
+                            className="context-menu-item"
+                            onSelect={() => handleAddComponent('Pie3DChart')}
+                        >
+                            <BarChart2 size={14} className="mr-2" /> 3D Pie Chart
                         </ContextMenu.Item>
                         <ContextMenu.Item
                             className="context-menu-item"

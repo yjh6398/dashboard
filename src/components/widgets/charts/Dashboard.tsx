@@ -13,7 +13,7 @@ interface DashboardProps {
     height?: number | string;
 }
 
-const Dashboard: React.FC<DashboardProps> = ({
+export const Dashboard: React.FC<DashboardProps> = ({
     title = 'Dashboard',
     value = 0,
     max = 100,
@@ -118,3 +118,17 @@ const Dashboard: React.FC<DashboardProps> = ({
 };
 
 export default Dashboard;
+
+export const defaultDashboardProps = {
+    title: 'Performance Dashboard',
+    value: 75,
+    max: 100,
+    min: 0,
+    unit: '%',
+    color: '#3b82f6',
+    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+    borderColor: 'rgba(0, 216, 255, 0.3)',
+    borderWidth: 1,
+    borderRadius: 8,
+    padding: 16
+};

@@ -144,3 +144,24 @@ const RadarChart: React.FC<RadarChartProps> = ({
 };
 
 export default RadarChart;
+
+export const defaultRadarChartProps = {
+    title: 'Performance Radar',
+    data: [
+        { name: 'Team A', value: [80, 90, 75, 85, 70] },
+        { name: 'Team B', value: [65, 75, 80, 70, 85] }
+    ],
+    indicators: [
+        { name: 'Speed', max: 100 },
+        { name: 'Quality', max: 100 },
+        { name: 'Efficiency', max: 100 },
+        { name: 'Innovation', max: 100 },
+        { name: 'Collaboration', max: 100 }
+    ],
+    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+    borderColor: 'rgba(0, 216, 255, 0.3)',
+    borderWidth: 1,
+    borderRadius: 8,
+    padding: 16,
+    showLegend: true
+};

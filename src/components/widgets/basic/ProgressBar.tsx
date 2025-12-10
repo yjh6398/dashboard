@@ -64,3 +64,17 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
 };
 
 export default ProgressBar;
+
+export const defaultProgressBarProps = {
+    title: 'Project Progress',
+    value: 75,
+    max: 100,
+    status: 'active',
+    showInfo: true,
+    color: '#3b82f6',
+    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+    borderColor: 'rgba(0, 216, 255, 0.3)',
+    borderWidth: 1,
+    borderRadius: 8,
+    padding: 16
+};

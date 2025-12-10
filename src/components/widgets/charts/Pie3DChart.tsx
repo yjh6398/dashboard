@@ -108,3 +108,20 @@ const Pie3DChart: React.FC<Pie3DChartProps> = ({
 };
 
 export default Pie3DChart;
+
+export const defaultPie3DChartProps = {
+    title: 'Market Share',
+    data: [
+        { name: 'Product A', value: 35 },
+        { name: 'Product B', value: 25 },
+        { name: 'Product C', value: 20 },
+        { name: 'Product D', value: 15 },
+        { name: 'Product E', value: 5 }
+    ],
+    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+    borderColor: 'rgba(0, 216, 255, 0.3)',
+    borderWidth: 1,
+    borderRadius: 8,
+    padding: 16,
+    showLegend: true
+};

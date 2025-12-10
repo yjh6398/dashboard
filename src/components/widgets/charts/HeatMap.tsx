@@ -136,3 +136,44 @@ const HeatMap: React.FC<HeatMapProps> = ({
 };
 
 export default HeatMap;
+
+export const defaultHeatMapProps = {
+    title: 'Activity Heat Map',
+    data: [
+        { x: 0, y: 0, value: 10 },
+        { x: 1, y: 0, value: 20 },
+        { x: 2, y: 0, value: 30 },
+        { x: 3, y: 0, value: 40 },
+        { x: 4, y: 0, value: 50 },
+        { x: 5, y: 0, value: 60 },
+        { x: 6, y: 0, value: 70 },
+        { x: 0, y: 1, value: 15 },
+        { x: 1, y: 1, value: 25 },
+        { x: 2, y: 1, value: 35 },
+        { x: 3, y: 1, value: 45 },
+        { x: 4, y: 1, value: 55 },
+        { x: 5, y: 1, value: 65 },
+        { x: 6, y: 1, value: 75 },
+        { x: 0, y: 2, value: 20 },
+        { x: 1, y: 2, value: 30 },
+        { x: 2, y: 2, value: 40 },
+        { x: 3, y: 2, value: 50 },
+        { x: 4, y: 2, value: 60 },
+        { x: 5, y: 2, value: 70 },
+        { x: 6, y: 2, value: 80 },
+        { x: 0, y: 3, value: 25 },
+        { x: 1, y: 3, value: 35 },
+        { x: 2, y: 3, value: 45 },
+        { x: 3, y: 3, value: 55 },
+        { x: 4, y: 3, value: 65 },
+        { x: 5, y: 3, value: 75 },
+        { x: 6, y: 3, value: 85 }
+    ],
+    xAxisData: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    yAxisData: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+    borderColor: 'rgba(0, 216, 255, 0.3)',
+    borderWidth: 1,
+    borderRadius: 8,
+    padding: 16
+};
