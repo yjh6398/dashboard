@@ -1,3 +1,5 @@
+import React from 'react';
+
 export interface Project {
     id: string;
     name: string;
@@ -32,4 +34,71 @@ export interface LayoutConfig {
     i: string;
 }
 
-export type ComponentType = 'BarChart' | 'LineChart' | 'PieChart' | 'Text' | 'Image' | 'Container';
+export type ComponentType =
+    // Charts
+    | 'BarChart'
+    | 'LineChart'
+    | 'PieChart'
+    | 'AreaChart'
+    | 'ScatterChart'
+    | 'GaugeChart'
+    | 'RadarChart'
+    | 'HeatmapChart'
+    | 'TreemapChart'
+    // Basic UI
+    | 'Text'
+    | 'Heading'
+    | 'Paragraph'
+    | 'Card'
+    | 'Panel'
+    | 'Divider'
+    // Data Display
+    | 'Table'
+    | 'List'
+    | 'Progress'
+    // Interactive
+    | 'Button'
+    | 'Input'
+    | 'Select'
+    | 'DatePicker'
+    | 'Tabs'
+    // Media
+    | 'Image'
+    | 'Video'
+    | 'Icon'
+    // Layout
+    | 'Container'
+    | 'Row'
+    | 'Column'
+    | 'Flex'
+    | 'Grid'
+    // Stats
+    | 'StatCard';
+
+// Component category for organization
+export type ComponentCategory =
+    | 'charts'
+    | 'basic'
+    | 'data'
+    | 'interactive'
+    | 'media'
+    | 'layout'
+    | 'stats';
+
+// Component metadata for registration
+export interface ComponentMetadata {
+    type: ComponentType;
+    category: ComponentCategory;
+    name: string;
+    description: string;
+    icon: string;
+    defaultSize: { w: number; h: number };
+    defaultProps?: Record<string, any>;
+}
+
+export interface WidgetProps {
+    id: string;
+    title?: string;
+    config: any;
+    style?: React.CSSProperties;
+}
