@@ -1,6 +1,12 @@
 import React from 'react';
 import type { WidgetProps } from '../../../types';
 
+export const defaultTextProps = {
+    text: 'Hello World',
+    fontSize: 24,
+    color: '#fff'
+};
+
 export const TextWidget: React.FC<WidgetProps> = ({ title, config, style }) => {
     return (
         <div style={{
@@ -9,8 +15,8 @@ export const TextWidget: React.FC<WidgetProps> = ({ title, config, style }) => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: config.color || '#fff',
-            fontSize: config.fontSize || 24,
+            color: config.color || defaultTextProps.color,
+            fontSize: config.fontSize || defaultTextProps.fontSize,
             fontWeight: 'bold',
             ...style
         }}>

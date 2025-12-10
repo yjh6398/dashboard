@@ -12,28 +12,32 @@ import * as ContextMenu from '@radix-ui/react-context-menu';
 import { X, BarChart2, Type, Box, Save, CreditCard } from 'lucide-react';
 import { 
     BarChartWidget, 
+    defaultBarChartProps,
     LineChartWidget, 
     PieChart, 
+    defaultPieChartProps,
     TextWidget, 
+    defaultTextProps,
     StatCardWidget, 
     CardWidget,
+    defaultCardProps,
     HeatMapWidget,
-    RadarChartWidget,
-    DashboardWidget,
-    ScatterChartWidget,
-    FunnelChartWidget,
-    WordCloudWidget,
-    Pie3DChartWidget,
-    ProgressBarWidget,
-    TimelineWidget,
     defaultHeatMapProps,
+    RadarChartWidget,
     defaultRadarChartProps,
+    DashboardWidget,
     defaultDashboardProps,
+    ScatterChartWidget,
     defaultScatterChartProps,
+    FunnelChartWidget,
     defaultFunnelChartProps,
+    WordCloudWidget,
     defaultWordCloudProps,
+    Pie3DChartWidget,
     defaultPie3DChartProps,
+    ProgressBarWidget,
     defaultProgressBarProps,
+    TimelineWidget,
     defaultTimelineProps
 } from '../components/widgets';
 import PropertyPanel from '../components/Editor/PropertyPanel';
@@ -176,62 +180,17 @@ const EditorNew: React.FC = () => {
         // Type-specific configurations
         switch (type) {
             case 'Text':
-                newComponent.props = { text: 'Hello World', fontSize: 24, color: '#fff' };
+                newComponent.props = defaultTextProps;
                 break;
             case 'BarChart':
             case 'LineChart':
-                newComponent.props = {
-                    title: `${type} Title`,
-                    data: [12, 19, 3, 5, 2, 3],
-                    categories: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
-                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
-                    borderColor: 'rgba(0, 216, 255, 0.3)',
-                    borderWidth: 1,
-                    borderRadius: 8,
-                    padding: 16,
-                    titleColor: '#ffffff'
-                };
+                newComponent.props = defaultBarChartProps;
                 break;
             case 'PieChart':
-                newComponent.props = {
-                    title: 'Pie Chart',
-                    data: [
-                        { name: 'Category A', value: 335 },
-                        { name: 'Category B', value: 310 },
-                        { name: 'Category C', value: 234 },
-                        { name: 'Category D', value: 135 },
-                        { name: 'Category E', value: 148 }
-                    ],
-                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
-                    borderColor: 'rgba(0, 216, 255, 0.3)',
-                    borderWidth: 1,
-                    borderRadius: 8,
-                    padding: 16,
-                    titleColor: '#ffffff',
-                    showLegend: true,
-                    legendPosition: 'bottom'
-                };
+                newComponent.props = defaultPieChartProps;
                 break;
             case 'Card':
-                newComponent.props = {
-                    title: 'Card Title',
-                    content: 'Card Content',
-                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
-                    borderColor: 'rgba(0, 216, 255, 0.3)',
-                    borderWidth: 1,
-                    borderRadius: 8,
-                    padding: 24,
-                    titleColor: '#ffffff',
-                    color: '#ffffff'
-                };
-                break;
-            case 'Container':
-                newComponent.props = {
-                    title: 'Total Revenue',
-                    value: '$45,231',
-                    trend: 'up',
-                    trendValue: '+20.1%'
-                };
+                newComponent.props = defaultCardProps;
                 break;
             case 'HeatMap':
                 newComponent.props = defaultHeatMapProps;

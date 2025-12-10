@@ -1,6 +1,25 @@
 import React from 'react';
 import ReactECharts from 'echarts-for-react';
 
+export const defaultPieChartProps = {
+    title: 'Pie Chart',
+    data: [
+        { name: 'Category A', value: 335 },
+        { name: 'Category B', value: 310 },
+        { name: 'Category C', value: 234 },
+        { name: 'Category D', value: 135 },
+        { name: 'Category E', value: 148 }
+    ],
+    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+    borderColor: 'rgba(0, 216, 255, 0.3)',
+    borderWidth: 1,
+    borderRadius: 8,
+    padding: 16,
+    titleColor: '#ffffff',
+    showLegend: true,
+    legendPosition: 'bottom'
+};
+
 interface PieChartProps {
     id: string;
     title?: string;
@@ -25,13 +44,7 @@ export const PieChart: React.FC<PieChartProps> = ({ title, config, style }) => {
         '#3ba272', '#fc8452', '#9a60b4', '#ea7ccc'
     ];
 
-    const data = config.data || [
-        { name: 'Category A', value: 335 },
-        { name: 'Category B', value: 310 },
-        { name: 'Category C', value: 234 },
-        { name: 'Category D', value: 135 },
-        { name: 'Category E', value: 148 }
-    ];
+    const data = config.data || defaultPieChartProps.data;
 
     const option = {
         title: {

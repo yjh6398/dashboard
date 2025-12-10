@@ -1,7 +1,7 @@
 // Charts
-export { BarChartWidget } from './charts/BarChart';
+export { BarChartWidget, defaultBarChartProps } from './charts/BarChart';
 export { LineChartWidget } from './charts/LineChart';
-export { PieChart } from './charts/PieChart';
+export { PieChart, defaultPieChartProps } from './charts/PieChart';
 export { default as HeatMapWidget, defaultHeatMapProps } from './charts/HeatMap';
 export { default as RadarChartWidget, defaultRadarChartProps } from './charts/RadarChart';
 export { default as DashboardWidget, defaultDashboardProps } from './charts/Dashboard';
@@ -11,8 +11,8 @@ export { default as WordCloudWidget, defaultWordCloudProps } from './charts/Word
 export { default as Pie3DChartWidget, defaultPie3DChartProps } from './charts/Pie3DChart';
 
 // Basic UI
-export { TextWidget } from './basic/Text';
-export { CardWidget } from './basic/Card';
+export { TextWidget, defaultTextProps } from './basic/Text';
+export { CardWidget, defaultCardProps } from './basic/Card';
 export { default as ProgressBarWidget, defaultProgressBarProps } from './basic/ProgressBar';
 export { default as TimelineWidget, defaultTimelineProps } from './basic/Timeline';
 
