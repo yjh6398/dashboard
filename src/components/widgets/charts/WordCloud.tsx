@@ -1,5 +1,4 @@
 import React from 'react';
-import ReactECharts from 'echarts-for-react';
 import { Card } from 'antd';
 import { CloudOutlined } from '@ant-design/icons';
 
@@ -13,8 +12,6 @@ interface WordCloudProps {
     data: WordCloudData[];
     color?: string[];
     height?: number | string;
-    minSize?: number;
-    maxSize?: number;
 }
 
 const WordCloud: React.FC<WordCloudProps> = ({
@@ -22,59 +19,20 @@ const WordCloud: React.FC<WordCloudProps> = ({
     data = [],
     color = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16'],
     height = 400,
-    minSize = 12,
-    maxSize = 60,
 }) => {
-    const option = {
-        title: {
-            text: title,
-            left: 'center',
-            textStyle: {
-                color: '#e2e8f0',
-            },
-        },
-        tooltip: {
-            show: true,
-            formatter: '{b}: {c}',
-        },
-        series: [
-            {
-                type: 'wordCloud',
-                shape: 'circle',
-                keepAspect: false,
-                left: 'center',
-                top: 'center',
-                width: '70%',
-                height: '80%',
-                right: null,
-                bottom: null,
-                sizeRange: [minSize, maxSize],
-                rotationRange: [-90, 90],
-                rotationStep: 45,
-                gridSize: 8,
-                drawOutOfBound: false,
-                layoutAnimation: true,
-                textStyle: {
-                    fontFamily: 'sans-serif',
-                    fontWeight: 'bold',
-                },
-                emphasis: {
-                    focus: 'self',
-                    textStyle: {
-                        shadowBlur: 10,
-                        shadowColor: '#333',
-                    },
-                },
-                data: data.map((item, index) => ({
-                    name: item.name,
-                    value: item.value,
-                    textStyle: {
-                        color: color[index % color.length],
-                    },
-                })),
-            },
-        ],
-        animationDuration: 1000,
+    // Calculate font sizes based on values
+    const maxValue = Math.max(...data.map(d => d.value));
+    const minValue = Math.min(...data.map(d => d.value));
+    const range = maxValue - minValue || 1;
+
+    const getFontSize = (value: number) => {
+        const normalized = (value - minValue) / range;
+        return 12 + normalized * 36; // Font size between 12px and 48px
+    };
+
+    const getOpacity = (value: number) => {
+        const normalized = (value - minValue) / range;
+        return 0.4 + normalized * 0.6; // Opacity between 0.4 and 1.0
     };
 
     return (
@@ -86,10 +44,44 @@ const WordCloud: React.FC<WordCloudProps> = ({
                 </div>
             }
             className="h-full"
-            bodyStyle={{ padding: 0, height: 'calc(100% - 56px)' }}
+            bodyStyle={{ padding: '20px', height: 'calc(100% - 56px)' }}
         >
-            <div style={{ height: typeof height === 'number' ? `${height}px` : height }}>
-                <ReactECharts option={option} style={{ height: '100%', width: '100%' }} />
+            <div style={{ 
+                height: typeof height === 'number' ? `${height}px` : height, 
+                width: '100%', 
+                display: 'flex', 
+                flexWrap: 'wrap', 
+                alignItems: 'center', 
+                justifyContent: 'center',
+                gap: '8px',
+                padding: '20px'
+            }}>
+                {data.map((item, index) => (
+                    <span
+                        key={item.name}
+                        style={{
+                            fontSize: `${getFontSize(item.value)}px`,
+                            color: color[index % color.length],
+                            opacity: getOpacity(item.value),
+                            fontWeight: 'bold',
+                            cursor: 'pointer',
+                            transition: 'all 0.3s ease',
+                            display: 'inline-block',
+                            margin: '4px'
+                        }}
+                        title={`${item.name}: ${item.value}`}
+                        onMouseEnter={(e) => {
+                            e.currentTarget.style.transform = 'scale(1.1)';
+                            e.currentTarget.style.opacity = '1';
+                        }}
+                        onMouseLeave={(e) => {
+                            e.currentTarget.style.transform = 'scale(1)';
+                            e.currentTarget.style.opacity = getOpacity(item.value);
+                        }}
+                    >
+                        {item.name}
+                    </span>
+                ))}
             </div>
         </Card>
     );
@@ -111,6 +103,7 @@ export const defaultWordCloudProps = {
         { name: 'Revenue', value: 45 },
         { name: 'Growth', value: 40 }
     ],
+    color: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16'],
     backgroundColor: 'rgba(13, 27, 50, 0.8)',
     borderColor: 'rgba(0, 216, 255, 0.3)',
     borderWidth: 1,

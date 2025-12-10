@@ -59,7 +59,7 @@ const Timeline: React.FC<TimelineProps> = ({
             className="h-full"
             bodyStyle={{ padding: '20px', height: 'calc(100% - 56px)', overflow: 'auto' }}
         >
-            <div style={{ height: typeof height === 'number' ? `${height}px` : height, overflow: 'auto' }}>
+            <div style={{ height: typeof height === 'number' ? `${height}px` : height, width: '100%', overflow: 'auto' }}>
                 <AntTimeline
                     mode={mode}
                     items={timelineItems}

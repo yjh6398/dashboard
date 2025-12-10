@@ -20,7 +20,8 @@ const FunnelChart: React.FC<FunnelChartProps> = ({
     title = 'Funnel Chart',
     data = [],
     color = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'],
-    height = 400,
+    height = '100%',
+    Width = '100%',
     showLegend = true,
 }) => {
     const option = {
@@ -46,10 +47,10 @@ const FunnelChart: React.FC<FunnelChartProps> = ({
             {
                 name: title,
                 type: 'funnel',
-                left: '25%',
-                top: 60,
-                bottom: 60,
-                width: '50%',
+                left: '5%',
+                top: '15%',
+                bottom: '15%',
+                width: '90%',
                 min: 0,
                 max: Math.max(...data.map(d => d.value), 100),
                 minSize: '0%',
@@ -58,7 +59,7 @@ const FunnelChart: React.FC<FunnelChartProps> = ({
                 gap: 2,
                 label: {
                     show: true,
-                    position: 'inside',
+                    position: 'right',
                     formatter: '{b}: {c}',
                     color: '#fff',
                     fontSize: 12,
@@ -94,23 +95,15 @@ const FunnelChart: React.FC<FunnelChartProps> = ({
             },
         ],
         animationDuration: 1000,
+        grid: {
+            containLabel: true
+        }
     };
 
     return (
-        <Card
-            title={
-                <div className="flex items-center gap-2">
-                    <FilterOutlined />
-                    {title}
-                </div>
-            }
-            className="h-full"
-            bodyStyle={{ padding: 0, height: 'calc(100% - 56px)' }}
-        >
-            <div style={{ height: typeof height === 'number' ? `${height}px` : height }}>
-                <ReactECharts option={option} style={{ height: '100%', width: '100%' }} />
-            </div>
-        </Card>
+        <div style={{ height: typeof height === 'number' ? `${height}px` : height, width: '100%' }}>
+            <ReactECharts option={option} style={{ height: '100%', width: '100%' }} />
+        </div>
     );
 };
 

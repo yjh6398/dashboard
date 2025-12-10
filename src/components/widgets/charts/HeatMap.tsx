@@ -33,33 +33,31 @@ const HeatMap: React.FC<HeatMapProps> = ({
         },
         tooltip: {
             position: 'top',
-            formatter: function(params: any) {
-                return `${xAxisData[params.data[0]] || params.data[0]}, ${yAxisData[params.data[1]] || params.data[1]}: ${params.data[2]}`;
-            }
+            formatter: function (params: any) {
+                return `${xAxisData[params.data[0]]} × ${yAxisData[params.data[1]]}: ${params.data[2]}`;
+            },
         },
         grid: {
-            height: '70%',
-            top: '10%',
+            height: '60%',
+            top: '20%',
             left: '10%',
             right: '10%',
-            bottom: '15%'
+            bottom: '15%',
+            containLabel: true
         },
         xAxis: {
             type: 'category',
             data: xAxisData,
             splitArea: {
                 show: true,
-                areaStyle: {
-                    color: ['rgba(100, 116, 139, 0.1)', 'rgba(100, 116, 139, 0.2)']
-                }
-            },
-            axisLine: {
-                lineStyle: {
-                    color: '#64748b',
-                },
             },
             axisLabel: {
                 color: '#94a3b8',
+            },
+            axisLine: {
+                lineStyle: {
+                    color: 'rgba(100, 116, 139, 0.3)',
+                },
             },
         },
         yAxis: {
@@ -67,37 +65,34 @@ const HeatMap: React.FC<HeatMapProps> = ({
             data: yAxisData,
             splitArea: {
                 show: true,
-                areaStyle: {
-                    color: ['rgba(100, 116, 139, 0.1)', 'rgba(100, 116, 139, 0.2)']
-                }
-            },
-            axisLine: {
-                lineStyle: {
-                    color: '#64748b',
-                },
             },
             axisLabel: {
                 color: '#94a3b8',
             },
+            axisLine: {
+                lineStyle: {
+                    color: 'rgba(100, 116, 139, 0.3)',
+                },
+            },
         },
         visualMap: {
-            min: 0,
-            max: Math.max(...data.map(d => d.value), 10),
+            min: Math.min(...data.map(d => d.value)),
+            max: Math.max(...data.map(d => d.value)),
             calculable: true,
             orient: 'horizontal',
             left: 'center',
-            bottom: '0%',
+            bottom: '5%',
+            inRange: {
+                color: ['#313695', '#4575b4', '#74add1', '#abd9e9', '#e0f3f8', '#ffffcc', '#fee090', '#fdae61', '#f46d43', '#d73027', '#a50026'],
+            },
             textStyle: {
                 color: '#94a3b8',
             },
-            inRange: {
-                color: color,
-            }
         },
         series: [{
             name: title,
             type: 'heatmap',
-            data: heatmapData,
+            data: data.map((item) => [item.x, item.y, item.value]),
             label: {
                 show: true,
                 color: '#fff',
@@ -107,31 +102,16 @@ const HeatMap: React.FC<HeatMapProps> = ({
                 itemStyle: {
                     shadowBlur: 10,
                     shadowColor: 'rgba(0, 0, 0, 0.5)',
-                }
+                },
             },
-            itemStyle: {
-                borderColor: '#1e293b',
-                borderWidth: 1,
-            }
         }],
         animationDuration: 1000,
     };
 
     return (
-        <Card
-            title={
-                <div className="flex items-center gap-2">
-                    <FireOutlined />
-                    {title}
-                </div>
-            }
-            className="h-full"
-            bodyStyle={{ padding: 0, height: 'calc(100% - 56px)' }}
-        >
-            <div style={{ height: typeof height === 'number' ? `${height}px` : height }}>
+            <div style={{ height: typeof height === 'number' ? `${height}px` : height, width: '100%' }}>
                 <ReactECharts option={option} style={{ height: '100%', width: '100%' }} />
             </div>
-        </Card>
     );
 };
 

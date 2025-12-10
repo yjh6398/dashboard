@@ -22,7 +22,7 @@ const RadarChart: React.FC<RadarChartProps> = ({
     data = [],
     indicators = [],
     color = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'],
-    height = 400,
+    height = '100%',
     showLegend = true,
 }) => {
     const option = {
@@ -35,46 +35,40 @@ const RadarChart: React.FC<RadarChartProps> = ({
         },
         tooltip: {
             trigger: 'item',
-            formatter: function(params: any) {
-                return `${params.name}: ${params.value}`;
-            }
+            formatter: function (params: any) {
+                return `${params.seriesName}<br/>${params.name}: ${params.value}`;
+            },
         },
         legend: showLegend ? {
-            data: data.map(item => item.name),
-            orient: 'horizontal',
-            left: 'center',
-            top: 'bottom',
+            orient: 'vertical',
+            left: 'left',
             textStyle: {
                 color: '#94a3b8',
             },
         } : undefined,
         radar: {
             indicator: indicators,
-            shape: 'polygon',
-            splitNumber: 4,
-            axisName: {
-                color: '#94a3b8',
-                fontSize: 12,
-            },
-            splitLine: {
-                lineStyle: {
-                    color: 'rgba(100, 116, 139, 0.2)',
-                },
-            },
-            splitArea: {
-                show: true,
-                areaStyle: {
-                    color: [
-                        'rgba(59, 130, 246, 0.05)',
-                        'rgba(59, 130, 246, 0.1)',
-                        'rgba(59, 130, 246, 0.15)',
-                        'rgba(59, 130, 246, 0.2)',
-                    ],
+            center: ['50%', '55%'],
+            radius: '70%',
+            name: {
+                textStyle: {
+                    color: '#94a3b8',
                 },
             },
             axisLine: {
                 lineStyle: {
                     color: 'rgba(100, 116, 139, 0.3)',
+                },
+            },
+            splitLine: {
+                lineStyle: {
+                    color: 'rgba(100, 116, 139, 0.3)',
+                },
+            },
+            splitArea: {
+                show: true,
+                areaStyle: {
+                    color: ['rgba(59, 130, 246, 0.1)', 'rgba(16, 185, 129, 0.1)'],
                 },
             },
         },
@@ -89,57 +83,24 @@ const RadarChart: React.FC<RadarChartProps> = ({
                         color: color[index % color.length],
                     },
                     areaStyle: {
-                        color: {
-                            type: 'linear',
-                            x: 0,
-                            y: 0,
-                            x2: 0,
-                            y2: 1,
-                            colorStops: [
-                                {
-                                    offset: 0,
-                                    color: `${color[index % color.length]}40`,
-                                },
-                                {
-                                    offset: 1,
-                                    color: `${color[index % color.length]}10`,
-                                },
-                            ],
-                        },
-                    },
-                    lineStyle: {
-                        color: color[index % color.length],
-                        width: 2,
+                        opacity: 0.3,
                     },
                 })),
                 emphasis: {
-                    lineStyle: {
-                        width: 4,
-                    },
-                    areaStyle: {
-                        color: `${color[0]}60`,
-                    },
+                    focus: 'series',
                 },
             },
         ],
         animationDuration: 1000,
+        grid: {
+            containLabel: true
+        }
     };
 
     return (
-        <Card
-            title={
-                <div className="flex items-center gap-2">
-                    <RadarChartOutlined />
-                    {title}
-                </div>
-            }
-            className="h-full"
-            bodyStyle={{ padding: 0, height: 'calc(100% - 56px)' }}
-        >
-            <div style={{ height: typeof height === 'number' ? `${height}px` : height }}>
+            <div style={{ height: typeof height === 'number' ? `${height}px` : height, width: '100%' }}>
                 <ReactECharts option={option} style={{ height: '100%', width: '100%' }} />
             </div>
-        </Card>
     );
 };
 

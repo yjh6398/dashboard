@@ -36,24 +36,27 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
         tooltip: {
             trigger: 'item',
             formatter: function (params: any) {
-                return `${params.name || 'Point'}<br/>${xAxisName}: ${params.value[0]}<br/>${yAxisName}: ${params.value[1]}`;
+                return `${params.seriesName}<br/>${params.name}: (${params.value[0]}, ${params.value[1]})`;
             },
         },
         grid: {
-            left: '3%',
-            right: '7%',
-            bottom: '3%',
-            containLabel: true,
+            left: '10%',
+            right: '10%',
+            top: '20%',
+            bottom: '15%',
+            containLabel: true
         },
         xAxis: {
             type: 'value',
             name: xAxisName,
+            nameLocation: 'middle',
+            nameGap: 30,
             nameTextStyle: {
                 color: '#94a3b8',
             },
             axisLine: {
                 lineStyle: {
-                    color: '#64748b',
+                    color: 'rgba(100, 116, 139, 0.3)',
                 },
             },
             axisLabel: {
@@ -61,19 +64,21 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
             },
             splitLine: {
                 lineStyle: {
-                    color: 'rgba(100, 116, 139, 0.2)',
+                    color: 'rgba(100, 116, 139, 0.1)',
                 },
             },
         },
         yAxis: {
             type: 'value',
             name: yAxisName,
+            nameLocation: 'middle',
+            nameGap: 40,
             nameTextStyle: {
                 color: '#94a3b8',
             },
             axisLine: {
                 lineStyle: {
-                    color: '#64748b',
+                    color: 'rgba(100, 116, 139, 0.3)',
                 },
             },
             axisLabel: {
@@ -81,7 +86,7 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
             },
             splitLine: {
                 lineStyle: {
-                    color: 'rgba(100, 116, 139, 0.2)',
+                    color: 'rgba(100, 116, 139, 0.1)',
                 },
             },
         },
@@ -89,23 +94,18 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
             {
                 name: title,
                 type: 'scatter',
-                data: data.map(item => ({
-                    value: item.value,
-                    name: item.name,
-                })),
+                data: data,
                 symbolSize: 8,
                 itemStyle: {
                     color: color,
-                    borderColor: '#1e293b',
-                    borderWidth: 1,
+                    opacity: 0.8,
                 },
                 emphasis: {
                     focus: 'series',
                     itemStyle: {
-                        borderColor: color,
+                        opacity: 1,
+                        borderColor: '#fff',
                         borderWidth: 2,
-                        shadowBlur: 10,
-                        shadowColor: color,
                     },
                 },
             },
@@ -114,20 +114,9 @@ const ScatterChart: React.FC<ScatterChartProps> = ({
     };
 
     return (
-        <Card
-            title={
-                <div className="flex items-center gap-2">
-                    <DotChartOutlined />
-                    {title}
-                </div>
-            }
-            className="h-full"
-            bodyStyle={{ padding: 0, height: 'calc(100% - 56px)' }}
-        >
-            <div style={{ height: typeof height === 'number' ? `${height}px` : height }}>
+            <div style={{ height: typeof height === 'number' ? `${height}px` : height, width: '100%' }}>
                 <ReactECharts option={option} style={{ height: '100%', width: '100%' }} />
             </div>
-        </Card>
     );
 };
 

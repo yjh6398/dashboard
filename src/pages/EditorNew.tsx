@@ -444,6 +444,7 @@ const EditorNew: React.FC = () => {
                 return <WordCloudWidget 
                     {...commonProps} 
                     data={component.props.data}
+                    color={component.props.color}
                 />;
             case 'Pie3DChart':
                 return <Pie3DChartWidget 

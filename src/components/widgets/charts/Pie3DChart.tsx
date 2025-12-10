@@ -48,16 +48,17 @@ const Pie3DChart: React.FC<Pie3DChartProps> = ({
             {
                 name: title,
                 type: 'pie',
-                radius: radius,
-                center: ['60%', '50%'],
-                roseType: false,
+                radius: ['40%', '70%'],
+                center: ['50%', '60%'],
+                avoidLabelOverlap: false,
                 itemStyle: {
-                    borderRadius: 8,
+                    borderRadius: 10,
                     borderColor: '#1e293b',
                     borderWidth: 2,
                 },
                 label: {
                     show: true,
+                    position: 'outside',
                     formatter: '{b}: {d}%',
                     color: '#fff',
                     fontSize: 12,
@@ -74,36 +75,31 @@ const Pie3DChart: React.FC<Pie3DChartProps> = ({
                         shadowColor: 'rgba(0, 0, 0, 0.5)',
                     },
                 },
+                labelLine: {
+                    show: true,
+                    length: 15,
+                    length2: 10,
+                    maxSurfaceAngle: 80,
+                },
                 data: data.map((item, index) => ({
                     value: item.value,
                     name: item.name,
                     itemStyle: {
                         color: color[index % color.length],
-                        shadowBlur: 20,
-                        shadowOffsetX: 0,
-                        shadowColor: 'rgba(0, 0, 0, 0.5)',
                     },
                 })),
             },
         ],
         animationDuration: 1000,
+        grid: {
+            containLabel: true
+        }
     };
 
     return (
-        <Card
-            title={
-                <div className="flex items-center gap-2">
-                    <PieChartOutlined />
-                    {title}
-                </div>
-            }
-            className="h-full"
-            bodyStyle={{ padding: 0, height: 'calc(100% - 56px)' }}
-        >
-            <div style={{ height: typeof height === 'number' ? `${height}px` : height }}>
+            <div style={{ height: typeof height === 'number' ? `${height}px` : height, width: '100%' }}>
                 <ReactECharts option={option} style={{ height: '100%', width: '100%' }} />
             </div>
-        </Card>
     );
 };
 
