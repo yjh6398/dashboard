@@ -10,7 +10,23 @@ import classNames from 'classnames';
 import Draggable from 'react-draggable';
 import * as ContextMenu from '@radix-ui/react-context-menu';
 import { X, BarChart2, Type, Box, Save, CreditCard } from 'lucide-react';
-import { BarChartWidget, LineChartWidget, PieChart, TextWidget, StatCardWidget, CardWidget } from '../components/widgets';
+import { 
+    BarChartWidget, 
+    LineChartWidget, 
+    PieChart, 
+    TextWidget, 
+    StatCardWidget, 
+    CardWidget,
+    HeatMapWidget,
+    RadarChartWidget,
+    DashboardWidget,
+    ScatterChartWidget,
+    FunnelChartWidget,
+    WordCloudWidget,
+    Pie3DChartWidget,
+    ProgressBarWidget,
+    TimelineWidget
+} from '../components/widgets';
 import PropertyPanel from '../components/Editor/PropertyPanel';
 import type { ComponentType } from '../types';
 import './EditorNew.css';
@@ -29,6 +45,15 @@ const DEFAULT_COMPONENT_SIZES = {
     BarChart: { w: 6, h: 4 },
     LineChart: { w: 6, h: 4 },
     PieChart: { w: 4, h: 4 },
+    HeatMap: { w: 8, h: 6 },
+    RadarChart: { w: 6, h: 6 },
+    Dashboard: { w: 4, h: 4 },
+    ScatterChart: { w: 6, h: 5 },
+    FunnelChart: { w: 6, h: 5 },
+    WordCloud: { w: 8, h: 6 },
+    Pie3DChart: { w: 6, h: 5 },
+    ProgressBar: { w: 4, h: 3 },
+    Timeline: { w: 6, h: 5 },
     Card: { w: 4, h: 4 },
     Text: { w: 4, h: 2 },
     Container: { w: 3, h: 3 },
@@ -176,6 +201,197 @@ const EditorNew: React.FC = () => {
                     trendValue: '+20.1%'
                 };
                 break;
+            case 'HeatMap':
+                newComponent.props = {
+                    title: 'Activity Heat Map',
+                    data: [
+                        { x: 0, y: 0, value: 10 },
+                        { x: 1, y: 0, value: 20 },
+                        { x: 2, y: 0, value: 30 },
+                        { x: 3, y: 0, value: 40 },
+                        { x: 4, y: 0, value: 50 },
+                        { x: 5, y: 0, value: 60 },
+                        { x: 6, y: 0, value: 70 },
+                        { x: 0, y: 1, value: 15 },
+                        { x: 1, y: 1, value: 25 },
+                        { x: 2, y: 1, value: 35 },
+                        { x: 3, y: 1, value: 45 },
+                        { x: 4, y: 1, value: 55 },
+                        { x: 5, y: 1, value: 65 },
+                        { x: 6, y: 1, value: 75 },
+                        { x: 0, y: 2, value: 20 },
+                        { x: 1, y: 2, value: 30 },
+                        { x: 2, y: 2, value: 40 },
+                        { x: 3, y: 2, value: 50 },
+                        { x: 4, y: 2, value: 60 },
+                        { x: 5, y: 2, value: 70 },
+                        { x: 6, y: 2, value: 80 },
+                        { x: 0, y: 3, value: 25 },
+                        { x: 1, y: 3, value: 35 },
+                        { x: 2, y: 3, value: 45 },
+                        { x: 3, y: 3, value: 55 },
+                        { x: 4, y: 3, value: 65 },
+                        { x: 5, y: 3, value: 75 },
+                        { x: 6, y: 3, value: 85 }
+                    ],
+                    xAxisData: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    yAxisData: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+                    borderColor: 'rgba(0, 216, 255, 0.3)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    padding: 16
+                };
+                break;
+            case 'RadarChart':
+                newComponent.props = {
+                    title: 'Performance Radar',
+                    data: [
+                        { name: 'Team A', value: [80, 90, 75, 85, 70] },
+                        { name: 'Team B', value: [65, 75, 80, 70, 85] }
+                    ],
+                    indicators: [
+                        { name: 'Speed', max: 100 },
+                        { name: 'Quality', max: 100 },
+                        { name: 'Efficiency', max: 100 },
+                        { name: 'Innovation', max: 100 },
+                        { name: 'Collaboration', max: 100 }
+                    ],
+                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+                    borderColor: 'rgba(0, 216, 255, 0.3)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    padding: 16,
+                    showLegend: true
+                };
+                break;
+            case 'ProgressBar':
+                newComponent.props = {
+                    title: 'Project Progress',
+                    value: 75,
+                    max: 100,
+                    status: 'active',
+                    showInfo: true,
+                    color: '#3b82f6',
+                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+                    borderColor: 'rgba(0, 216, 255, 0.3)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    padding: 16
+                };
+                break;
+            case 'Timeline':
+                newComponent.props = {
+                    title: 'Project Timeline',
+                    items: [
+                        { time: '2024-01-01', title: 'Project Start', description: 'Initial planning phase' },
+                        { time: '2024-02-15', title: 'Development Phase', description: 'Core development begins' },
+                        { time: '2024-04-01', title: 'Testing Phase', description: 'Quality assurance testing' },
+                        { time: '2024-05-15', title: 'Launch', description: 'Product launch' }
+                    ],
+                    mode: 'left',
+                    showTime: true,
+                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+                    borderColor: 'rgba(0, 216, 255, 0.3)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    padding: 16
+                };
+                break;
+            case 'FilterPanel':
+                newComponent.props = {
+                    title: 'Data Filters',
+                    filters: [
+                        { key: 'category', label: 'Category', type: 'select', options: [
+                            { label: 'All', value: 'all' },
+                            { label: 'Technology', value: 'tech' },
+                            { label: 'Business', value: 'business' }
+                        ]},
+                        { key: 'dateRange', label: 'Date Range', type: 'dateRange' },
+                        { key: 'search', label: 'Search', type: 'input', placeholder: 'Search...' }
+                    ],
+                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+                    borderColor: 'rgba(0, 216, 255, 0.3)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    padding: 16
+                };
+                break;
+            case 'SearchBar':
+                newComponent.props = {
+                    title: 'Search',
+                    placeholder: 'Search components...',
+                    allowClear: true,
+                    showClearButton: true,
+                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+                    borderColor: 'rgba(0, 216, 255, 0.3)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    padding: 16
+                };
+                break;
+            case 'Tabs':
+                newComponent.props = {
+                    title: 'Tabbed Content',
+                    items: [
+                        { key: '1', label: 'Overview', children: 'Overview content here' },
+                        { key: '2', label: 'Details', children: 'Detailed information here' },
+                        { key: '3', label: 'Settings', children: 'Configuration options here' }
+                    ],
+                    defaultActiveKey: '1',
+                    type: 'card',
+                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+                    borderColor: 'rgba(0, 216, 255, 0.3)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    padding: 16
+                };
+                break;
+            case 'ResponsiveGrid':
+                newComponent.props = {
+                    title: 'Grid Layout',
+                    items: [
+                        { key: '1', span: 8, children: 'Grid Item 1' },
+                        { key: '2', span: 8, children: 'Grid Item 2' },
+                        { key: '3', span: 8, children: 'Grid Item 3' }
+                    ],
+                    gutter: 16,
+                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+                    borderColor: 'rgba(0, 216, 255, 0.3)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    padding: 16
+                };
+                break;
+            case 'DateRangePicker':
+                newComponent.props = {
+                    title: 'Date Range',
+                    showClearButton: true,
+                    showQuickSelect: true,
+                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+                    borderColor: 'rgba(0, 216, 255, 0.3)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    padding: 16
+                };
+                break;
+            case 'Accordion':
+                newComponent.props = {
+                    title: 'FAQ Section',
+                    items: [
+                        { key: '1', header: 'What is this dashboard?', children: 'This is a comprehensive dashboard builder application.' },
+                        { key: '2', header: 'How to add components?', children: 'Right-click anywhere and select components from the context menu.' },
+                        { key: '3', header: 'Can I customize components?', children: 'Yes, select any component and use the property panel to customize.' }
+                    ],
+                    defaultActiveKey: '1',
+                    accordion: true,
+                    backgroundColor: 'rgba(13, 27, 50, 0.8)',
+                    borderColor: 'rgba(0, 216, 255, 0.3)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    padding: 16
+                };
+                break;
         }
 
         addComponent(currentProject.id, newComponent);
@@ -209,6 +425,78 @@ const EditorNew: React.FC = () => {
                 return <LineChartWidget {...commonProps} />;
             case 'PieChart':
                 return <PieChart {...commonProps} />;
+            case 'HeatMap':
+                return <HeatMapWidget 
+                    {...commonProps} 
+                    data={component.props.data}
+                    xAxisData={component.props.xAxisData}
+                    yAxisData={component.props.yAxisData}
+                />;
+            case 'RadarChart':
+                return <RadarChartWidget 
+                    {...commonProps} 
+                    data={component.props.data}
+                    indicators={component.props.indicators}
+                    showLegend={component.props.showLegend}
+                />;
+            case 'ProgressBar':
+                return <ProgressBarWidget 
+                    {...commonProps} 
+                    value={component.props.value}
+                    max={component.props.max}
+                    status={component.props.status}
+                    showInfo={component.props.showInfo}
+                    color={component.props.color}
+                />;
+            case 'Timeline':
+                return <TimelineWidget 
+                    {...commonProps} 
+                    items={component.props.items}
+                    mode={component.props.mode}
+                    showTime={component.props.showTime}
+                />;
+            case 'FilterPanel':
+                return <FilterPanelWidget 
+                    {...commonProps} 
+                    filters={component.props.filters}
+                    onFilterChange={(filters) => updateComponent(currentProject.id, component.id, { props: { ...component.props, currentFilters: filters } })}
+                />;
+            case 'SearchBar':
+                return <SearchBarWidget 
+                    {...commonProps} 
+                    placeholder={component.props.placeholder}
+                    onSearch={(value) => updateComponent(currentProject.id, component.id, { props: { ...component.props, searchValue: value } })}
+                    allowClear={component.props.allowClear}
+                    showClearButton={component.props.showClearButton}
+                />;
+            case 'Tabs':
+                return <TabsWidget 
+                    {...commonProps} 
+                    items={component.props.items}
+                    defaultActiveKey={component.props.defaultActiveKey}
+                    type={component.props.type}
+                />;
+            case 'ResponsiveGrid':
+                return <ResponsiveGridWidget 
+                    {...commonProps} 
+                    items={component.props.items}
+                    gutter={component.props.gutter}
+                />;
+            case 'DateRangePicker':
+                return <DateRangePickerWidget 
+                    {...commonProps} 
+                    showClearButton={component.props.showClearButton}
+                    showQuickSelect={component.props.showQuickSelect}
+                    placeholder={component.props.placeholder}
+                    onDateChange={(dates) => updateComponent(currentProject.id, component.id, { props: { ...component.props, selectedDates: dates } })}
+                />;
+            case 'Accordion':
+                return <AccordionWidget 
+                    {...commonProps} 
+                    items={component.props.items}
+                    defaultActiveKey={component.props.defaultActiveKey}
+                    accordion={component.props.accordion}
+                />;
             case 'Card':
                 return <CardWidget {...commonProps} />;
             case 'Text':
@@ -345,9 +633,27 @@ const EditorNew: React.FC = () => {
                         </ContextMenu.Item>
                         <ContextMenu.Item
                             className="context-menu-item"
-                            onSelect={() => handleAddComponent('Card')}
+                            onSelect={() => handleAddComponent('HeatMap')}
                         >
-                            <CreditCard size={14} className="mr-2" /> Card
+                            <BarChart2 size={14} className="mr-2" /> Heat Map
+                        </ContextMenu.Item>
+                        <ContextMenu.Item
+                            className="context-menu-item"
+                            onSelect={() => handleAddComponent('RadarChart')}
+                        >
+                            <BarChart2 size={14} className="mr-2" /> Radar Chart
+                        </ContextMenu.Item>
+                        <ContextMenu.Item
+                            className="context-menu-item"
+                            onSelect={() => handleAddComponent('ProgressBar')}
+                        >
+                            <BarChart2 size={14} className="mr-2" /> Progress Bar
+                        </ContextMenu.Item>
+                        <ContextMenu.Item
+                            className="context-menu-item"
+                            onSelect={() => handleAddComponent('Timeline')}
+                        >
+                            <BarChart2 size={14} className="mr-2" /> Timeline
                         </ContextMenu.Item>
                         <ContextMenu.Item
                             className="context-menu-item"
