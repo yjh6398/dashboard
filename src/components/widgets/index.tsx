@@ -13,6 +13,7 @@ export { default as Pie3DChartWidget, defaultPie3DChartProps } from './charts/Pi
 // Basic UI
 export { TextWidget, defaultTextProps } from './basic/Text';
 export { CardWidget, defaultCardProps } from './basic/Card';
+export { TableWidget, defaultTableProps } from './basic/Table';
 export { default as ProgressBarWidget, defaultProgressBarProps } from './basic/ProgressBar';
 export { default as TimelineWidget, defaultTimelineProps } from './basic/Timeline';
 

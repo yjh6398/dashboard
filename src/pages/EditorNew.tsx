@@ -9,7 +9,7 @@ import { v4 as uuidv4 } from 'uuid';
 import classNames from 'classnames';
 import Draggable from 'react-draggable';
 import * as ContextMenu from '@radix-ui/react-context-menu';
-import { X, BarChart2, Type, Box, Save, CreditCard } from 'lucide-react';
+import { X, BarChart2, Type, Box, Save, CreditCard, Table } from 'lucide-react';
 import { 
     BarChartWidget, 
     defaultBarChartProps,
@@ -21,6 +21,8 @@ import {
     StatCardWidget, 
     CardWidget,
     defaultCardProps,
+    TableWidget,
+    defaultTableProps,
     HeatMapWidget,
     defaultHeatMapProps,
     RadarChartWidget,
@@ -192,6 +194,9 @@ const EditorNew: React.FC = () => {
             case 'Card':
                 newComponent.props = defaultCardProps;
                 break;
+            case 'Table':
+                newComponent.props = defaultTableProps;
+                break;
             case 'HeatMap':
                 newComponent.props = defaultHeatMapProps;
                 break;
@@ -319,6 +324,8 @@ const EditorNew: React.FC = () => {
                 />;
             case 'Card':
                 return <CardWidget {...commonProps} />;
+            case 'Table':
+                return <TableWidget {...commonProps} />;
             case 'Text':
                 return <TextWidget {...commonProps} />;
             case 'Container':
@@ -516,6 +523,13 @@ const EditorNew: React.FC = () => {
                             onSelect={() => handleAddComponent('Container')}
                         >
                             <Box size={14} className="mr-2" /> Stat Card
+                        </ContextMenu.Item>
+
+                        <ContextMenu.Item
+                            className="context-menu-item"
+                            onSelect={() => handleAddComponent('Table')}
+                        >
+                            <Table size={14} className="mr-2" /> Table
                         </ContextMenu.Item>
 
                         <ContextMenu.Separator className="context-menu-separator" />
