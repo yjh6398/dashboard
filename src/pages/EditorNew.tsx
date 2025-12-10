@@ -50,6 +50,8 @@ const GRID_CONFIG = {
     MARGIN: [20, 20] as [number, number],
 };
 
+const DEFAULT_COMPONENT_SIZE = { w: 4, h: 4 };
+
 const DEFAULT_COMPONENT_SIZES = {
     BarChart: { w: 6, h: 4 },
     LineChart: { w: 6, h: 4 },
@@ -140,11 +142,32 @@ const EditorNew: React.FC = () => {
     const handleAddComponent = useCallback((type: ComponentType) => {
         if (!currentProject) return;
 
-        const size = DEFAULT_COMPONENT_SIZES[type as keyof typeof DEFAULT_COMPONENT_SIZES] || { w: 4, h: 4 };
+        // Find the next available position
+        const existingLayouts = currentProject.config.components?.map(c => c.layout) || [];
+        const maxY = existingLayouts.length > 0 ? Math.max(...existingLayouts.map(l => l.y)) : 0;
+        const rows = existingLayouts.filter(l => l.y === maxY);
+        const maxXInRow = rows.length > 0 ? Math.max(...rows.map(l => l.x + l.w)) : 0;
+        
+        // Check if we need a new row
+        const maxX = 12; // Grid width
+        let x = maxXInRow;
+        let y = maxY;
+        
+        if (x + DEFAULT_COMPONENT_SIZE.w > maxX) {
+            x = 0;
+            y = maxY + DEFAULT_COMPONENT_SIZE.h;
+        }
+
         const newComponent = {
             id: uuidv4(),
             type,
-            layout: { x: 0, y: 0, ...size, i: '' },
+            layout: { 
+                x, 
+                y, 
+                w: DEFAULT_COMPONENT_SIZE.w, 
+                h: DEFAULT_COMPONENT_SIZE.h, 
+                i: '' 
+            },
             props: {},
             title: `New ${type}`
         };
@@ -336,7 +359,7 @@ const EditorNew: React.FC = () => {
         addComponent(currentProject.id, newComponent);
         selectComponent(newComponent.id);
         message.success(`${type} added successfully`);
-    }, [currentProject, addComponent, selectComponent]);
+    }, [currentProject, addComponent, selectComponent, DEFAULT_COMPONENT_SIZE]);
 
     const onLayoutChange = useCallback((layout: any[]) => {
         if (currentProject) {
